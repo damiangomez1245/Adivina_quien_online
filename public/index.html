@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivina el Personaje - Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <main class="board-section">
+            <div class="my-character">
+                <p>Tu personaje secreto es: <span id="secret-name">Seleccionando...</span></p>
+            </div>
+            <div id="game-board" class="grid-board">
+                </div>
+        </main>
+
+        <aside class="control-panel">
+            <h2>Preguntas</h2>
+            <div id="chat-history" class="chat-box">
+                <p class="system-msg">Esperando al otro jugador...</p>
+            </div>
+            
+            <div class="actions">
+                <button onclick="enviarPregunta('¿Es hombre?')">¿Es hombre?</button>
+                <button onclick="enviarPregunta('¿Tiene lentes?')">¿Tiene lentes?</button>
+                <input type="text" id="guess-input" placeholder="¿Ya sabes quién es? Escribe el nombre...">
+                <button id="btn-guess" class="btn-primary">¡ADIVINAR!</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

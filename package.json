@@ -1,0 +1,24 @@
+{
+  "name": "juego-adivinar",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/damiangomez1245/Adivina_quien_online.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/damiangomez1245/Adivina_quien_online/issues"
+  },
+  "homepage": "https://github.com/damiangomez1245/Adivina_quien_online#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "socket.io": "^4.8.3"
+  }
+}
