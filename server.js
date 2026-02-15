@@ -1,39 +1,40 @@
 const express = require('express');
 const http = require('http');
+const path = require('path');
 const { Server } = require('socket.io');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+// Hacer que la carpeta 'public' sea accesible
+app.use(express.static(path.join(__dirname, 'public')));
+
 io.on('connection', (socket) => {
-    console.log('Un jugador se ha conectado:', socket.id);
+    console.log('Jugador conectado:', socket.id);
 
-    // Unirse a una sala específica (ej: "sala-123")
-    socket.on('join_room', (roomId) => {
-        socket.join(roomId);
-        console.log(`Jugador unido a la sala: ${roomId}`);
+    // Por ahora, todos entran a la misma sala 'general'
+    socket.join('sala-1');
+
+    // Escuchar preguntas
+    socket.on('enviar_pregunta', (msg) => {
+        io.to('sala-1').emit('recibir_pregunta', {
+            id: socket.id,
+            texto: msg
+        });
     });
 
-    // Escuchar cuando un jugador hace una pregunta
-    socket.on('enviar_pregunta', (data) => {
-        // data contiene { roomId, pregunta }
-        socket.to(data.roomId).emit('recibir_pregunta', data.pregunta);
+    // Escuchar respuestas (Sí/No)
+    socket.on('enviar_respuesta', (res) => {
+        io.to('sala-1').emit('recibir_respuesta', res);
     });
 
-    // Escuchar la respuesta (Sí/No)
-    socket.on('enviar_respuesta', (data) => {
-        // data contiene { roomId, respuesta }
-        socket.to(data.roomId).emit('recibir_respuesta', data.respuesta);
-    });
-
-    // Acción de Adivinar
-    socket.on('intento_adivinar', (data) => {
-        // Aquí usaríamos la lógica de comparación que hicimos antes
-        socket.to(data.roomId).emit('resultado_adivinanza', data);
+    socket.on('disconnect', () => {
+        console.log('Jugador desconectado');
     });
 });
 
-server.listen(3000, () => {
-    console.log('Servidor corriendo en http://localhost:3000');
+const PORT = 3000;
+server.listen(PORT, () => {
+    console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
