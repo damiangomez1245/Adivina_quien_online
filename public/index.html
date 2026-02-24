@@ -10,7 +10,8 @@
     <div class="game-container">
         <main class="board-section">
             <div class="my-character">
-                <p>Tu personaje secreto es: <span id="secret-name">Seleccionando...</span></p>
+               <p>Tu personaje secreto es: <span id="secret-name">¡Haz clic en un personaje para elegir!</span></p>
+            </div>
             </div>
             <div id="game-board" class="grid-board">
                 </div>
@@ -21,7 +22,13 @@
             <div id="chat-history" class="chat-box">
                 <p class="system-msg">Esperando al otro jugador...</p>
             </div>
-            
+            <div id="response-controls" style="display: none; background: #333; padding: 10px; border-radius: 5px; margin-bottom: 10px; text-align: center;">
+        <p style="margin-top: 0;">¿Qué respondes?</p>
+        <button onclick="responder('SÍ')" style="background: #28a745; color: white; border: none; padding: 5px 15px; cursor: pointer; border-radius: 3px; margin-right: 5px;">SÍ</button>
+        <button onclick="responder('NO')" style="background: #dc3545; color: white; border: none; padding: 5px 15px; cursor: pointer; border-radius: 3px;">NO</button>
+    </div>
+
+    <div class="actions">
             <div class="actions">
                 <button onclick="enviarPregunta('¿Es hombre?')">¿Es hombre?</button>
                 <button onclick="enviarPregunta('¿Tiene lentes?')">¿Tiene lentes?</button>
